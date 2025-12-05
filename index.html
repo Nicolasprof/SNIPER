@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sniper City: Day Ops</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+    <div id="kill-flash"></div>
+
+    <!-- MENU -->
+    <div id="ui-layer">
+        <h1 class="text-7xl font-black mb-2 text-red-700 tracking-tighter" style="text-shadow: 2px 2px 0px #fff;">SNIPER DAY</h1>
+        <p class="text-xl mb-8 text-black font-bold tracking-widest font-mono bg-white px-2">URBAN OPERATIONS</p>
+
+        <div class="menu-box p-8 rounded-lg w-full max-w-xl max-h-[80vh] overflow-y-auto">
+            <div class="space-y-4 mb-8">
+                <button onclick="document.getElementById('file-input').click()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded flex items-center justify-center gap-2 transition transform hover:scale-105">
+                    📁 CARREGAR ARQUIVOS
+                </button>
+                <input type="file" id="file-input" multiple style="display:none;">
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="add-bots-btn" class="bg-gray-600 hover:bg-gray-500 text-white py-2 rounded text-sm font-mono">
+                        +5 PESSOAS
+                    </button>
+                    <button id="clear-btn" class="bg-red-800 hover:bg-red-700 text-white py-2 rounded text-sm font-mono border border-red-500">
+                        LIMPAR RUA
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="flex justify-between items-end mb-2 border-b border-gray-600 pb-1">
+                    <span class="text-gray-400 text-xs uppercase tracking-widest">Alvos Ativos</span>
+                    <span class="text-green-400 font-bold text-sm" id="list-count">0</span>
+                </div>
+                <div id="target-list" class="h-48 overflow-y-auto custom-scrollbar p-2">
+                    <div class="text-center text-gray-500 mt-10 italic">Nenhum alvo na rua...</div>
+                </div>
+            </div>
+
+            <button id="play-btn" class="w-full bg-gradient-to-r from-green-700 to-emerald-600 hover:from-green-600 hover:to-emerald-500 text-white text-xl font-black py-4 rounded shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition">
+                INICIAR MISSÃO
+            </button>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="controls-hint">[WASD] MOVER &nbsp; [BOTÃO DIR] MIRA &nbsp; [SCROLL] ZOOM &nbsp; [BOTÃO ESQ] TIRO</div>
+
+    <div id="scope-overlay">
+        <div class="scope-mask"></div>
+        <div class="crosshair-h"></div>
+        <div class="crosshair-v"></div>
+    </div>
+
+    <div id="game-hud">
+        <div class="hud-text" id="hud-counter">ALVOS: 0</div>
+        <button id="abort-btn" class="hud-btn">ABORTAR</button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
